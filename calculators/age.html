@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalculatorHub - Age Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #4285f4;
+            --primary-red: #ea4335;
+            --primary-yellow: #fbbc05;
+            --primary-green: #34a853;
+            --light-gray: #f8f9fa;
+            --medium-gray: #dadce0;
+            --dark-gray: #5f6368;
+            --text-color: #202124;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+             color: #222; /* readable dark color */
+  background-color: #fff;
+        }
+
+        /* Add in your style.css */
+
+.footer-content, .sidebar, .calc-box p {
+  color: #333; /* darker gray for better readability */
+}
+a {
+  color: #0056b3;
+}
+a:hover {
+  color: #003f88;
+}
+
+
+        .calc-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:focus, button:focus {
+  outline: 2px solid #4285F4;
+  outline-offset: 2px;
+}
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Top Ad Banner */
+        .top-ad {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 50px 0;
+            border-bottom: 1px solid var(--medium-gray);
+            text-align: center;
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+        
+        /* Header Styles */
+header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-icon {
+    color: var(--primary-blue);
+    font-size: 24px;
+}
+
+.logo-text {
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+.logo-text span {
+    color: var(--primary-red);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-gray);
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
+    padding: 8px 0;
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--primary-blue);
+}
+
+/* Underline animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-blue);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Active link */
+nav a.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+/* Hide toggle by default */
+.menu-toggle {
+    display: none;
+}
+
+/* Show toggle only on mobile */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 65px;
+        right: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+}
+
+
+        
+        /* Main Content Styles */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .content-area {
+            flex: 3;
+        }
+        
+        .sidebar {
+            flex: 1;
+        }
+        
+        .calculator-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .calculator-header h1 {
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .calculator-header p {
+            color: var(--dark-gray);
+            font-size: 16px;
+        }
+        
+        /* Age Calculator Styles */
+        .age-calculator {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .calculator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+        }
+        
+        .calculate-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #3367d6;
+        }
+        
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-title {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .result-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+        
+        .result-detail {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .result-detail p {
+            margin-bottom: 10px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--primary-blue);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--medium-gray);
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .about-text {
+            color: var(--dark-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .calc-list {
+            list-style: none;
+        }
+        
+        .calc-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--medium-gray);
+            transition: background-color 0.2s;
+        }
+        
+        .calc-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .calc-list li:hover {
+            background-color: rgba(66, 133, 244, 0.05);
+            padding-left: 8px;
+            border-radius: 4px;
+        }
+        
+        .calc-list a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+        
+        .calc-list a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .calc-list i {
+            color: var(--primary-blue);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-ad {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: white;
+            padding: 50px 0 25px;
+            margin-top: 50px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+        }
+        
+        .footer-links {
+            flex: 2;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .footer-links-column h4 {
+            margin-bottom: 18px;
+            color: var(--primary-blue);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .footer-links-column ul {
+            list-style: none;
+        }
+        
+        .footer-links-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links-column a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+        
+        .footer-links-column a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--medium-gray);
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .header-ad {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .result-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 35px;
+            }
+            
+            .footer-links {
+                justify-content: flex-start;
+                gap: 50px;
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .top-ad {
+                font-size: 12px;
+                padding: 8px 0;
+            }
+        }
+ 
+      </style>
+</head>
+<body>
+    <!-- Top Ad Banner -->
+    <div class="top-ad">
+        <div class="container">
+            Advertisement Space - Top Banner (970x120)
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-calculator logo-icon"></i>
+        <div class="logo-text">Calculator<span>Hub</span></div>
+      </div>
+
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+
+      <nav>
+       <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../calculators.html">All Calculators</a></li>
+                        <li><a href="../faq.html">FAQ's</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="../terms.html">Terms & Conditions</a></li>
+                        <li><a href="../contact.html">Contact Us</a></li>
+                    </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <div class="main-content">
+            <div class="content-area">
+                <!-- Calculator Header -->
+                <div class="calculator-header">
+                    <h1>Age Calculator</h1>
+                    <p>Calculate your exact age in years, months, weeks, and days. Find out how many days until your next birthday!</p>
+                </div>
+                
+                <!-- Age Calculator -->
+                <div class="age-calculator">
+                    <form class="calculator-form" id="ageCalculatorForm">
+                        <div class="form-group">
+                            <label for="birthDate">Date of Birth</label>
+                            <input type="date" id="birthDate" name="birthDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="calculationDate">Calculate Age As Of (Optional)</label>
+                            <input type="date" id="calculationDate" name="calculationDate">
+                            <small>Leave blank to calculate age as of today</small>
+                        </div>
+                        
+                        <button type="submit" class="calculate-btn">
+                            <i class="fas fa-calculator"></i> Calculate Age
+                        </button>
+                    </form>
+                    
+                    <div class="result-container" id="resultContainer">
+                        <h3 class="result-title">Your Age</h3>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-value" id="years">0</div>
+                                <div class="result-label">Years</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="months">0</div>
+                                <div class="result-label">Months</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="weeks">0</div>
+                                <div class="result-label">Weeks</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="days">0</div>
+                                <div class="result-label">Days</div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-detail">
+                            <p id="ageDetail"></p>
+                            <p id="nextBirthday"></p>
+                            <p id="zodiacSign"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+               <div class="sidebar-widget">
+    <div class="sidebar-ad" style="width:300px; height:600px; background:#f1f1f1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:14px; color:#555; border:1px solid #ddd;">
+        Advertisement Space - Sidebar (300x600)
+    </div>
+</div>
+                
+                <div class="sidebar-widget">
+                    <h3>All Calculators</h3>
+  <ul class="calc-list">
+  <!-- Basic -->
+  <li data-category="basic"><a href="#"><i class="fas fa-calculator"></i> Basic Calculator</a></li>
+  <li data-category="basic"><a href="#"><i class="fas fa-square-root-alt"></i> Scientific Calculator</a></li>
+  <li data-category="basic"><a href="#"><i class="fas fa-percentage"></i> Percentage Calculator</a></li>
+
+  <!-- Conversion -->
+  <li data-category="conversion"><a href="#"><i class="fas fa-ruler-combined"></i> Unit Converter</a></li>
+  <li data-category="conversion"><a href="#"><i class="fas fa-money-bill-wave"></i> Currency Converter</a></li>
+  <li data-category="conversion"><a href="#"><i class="fas fa-temperature-high"></i> Temperature Converter</a></li>
+  <li data-category="conversion"><a href="#"><i class="fas fa-stopwatch"></i> Time Calculator</a></li>
+  <li data-category="conversion"><a href="#"><i class="fas fa-cube"></i> Volume Calculator</a></li>
+  <li data-category="conversion"><a href="#"><i class="fas fa-tachometer-alt"></i> Speed Calculator</a></li>
+
+  <!-- Health -->
+  <li data-category="health"><a href="#"><i class="fas fa-weight"></i> BMI Calculator</a></li>
+  <li data-category="health"><a href="#"><i class="fas fa-birthday-cake"></i> Age Calculator</a></li>
+  <li data-category="health"><a href="#"><i class="fas fa-apple-alt"></i> Calories Calculator</a></li>
+
+  <!-- Financial -->
+  <li data-category="financial"><a href="#"><i class="fas fa-file-invoice-dollar"></i> Loan Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-tags"></i> Discount Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-graduation-cap"></i> GPA Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-divide"></i> Fraction Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-calendar-alt"></i> Date Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-gas-pump"></i> Fuel Cost Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-piggy-bank"></i> Savings Calculator</a></li>
+  <li data-category="financial"><a href="#"><i class="fas fa-utensils"></i> Tip Calculator</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fas fa-calculator logo-icon"></i>
+                        <div class="logo-text">Calculator<span>Hub</span></div>
+                    </div>
+                    <p class="about-text" style="margin-top: 18px;">
+                        Your professional calculation companion. Accurate, reliable, and free tools for all your calculation needs.
+                    </p>
+                               <div class="social-icons">
+  <a href="#" aria-label="Visit our Facebook page"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+  <a href="#" aria-label="Visit our TikTok profile"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+  <a href="#" aria-label="Visit our YouTube channel"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+  <a href="#" aria-label="Visit our Twitter page"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+</div>
+                </div>
+                
+                <div class="footer-links">
+                  <div class="footer-links-column">
+  <h4>Calculators</h4>
+  <ul>
+        <li><a href="#" data-category="all">All Calculators</a></li>
+    <li><a href="#" data-category="basic">Basic Calculator</a></li>
+    <li><a href="#" data-category="financial">Financial Calculators</a></li>
+    <li><a href="#" data-category="health">Health Calculators</a></li>
+    <li><a href="#" data-category="conversion">Conversion Tools</a></li>
+  </ul>
+</div>
+
+                    
+                    <div class="footer-links-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                            <li><a href="help.html">Help Center</a></li>
+                            <li><a href="feedback.html">Feedback</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 CalculatorHub. All rights reserved. | Professional Calculation Tools
+            </div>
+        </div>
+    </footer>
+
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // ----------------------------
+  // 🔹 Mobile Menu Toggle
+  // ----------------------------
+  const toggleBtn = document.querySelector(".menu-toggle i");
+  const navMenu = document.querySelector("nav ul");
+
+  if (toggleBtn && navMenu) {
+    toggleBtn.parentElement.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+      if (navMenu.classList.contains("show")) {
+        toggleBtn.classList.remove("fa-bars");
+        toggleBtn.classList.add("fa-times");
+      } else {
+        toggleBtn.classList.remove("fa-times");
+        toggleBtn.classList.add("fa-bars");
+      }
+    });
+  }
+
+  // ----------------------------
+  // 🔹 Active Link Highlight
+  // ----------------------------
+  const links = document.querySelectorAll("nav a");
+  links.forEach(link => {
+    if (link.href === window.location.href) {
+      link.classList.add("active");
+    }
+  });
+
+  // ----------------------------
+  // 🔹 Age Calculator Logic
+  // ----------------------------
+  const ageCalculatorForm = document.getElementById('ageCalculatorForm');
+  const resultContainer = document.getElementById('resultContainer');
+  
+  if (ageCalculatorForm) {
+    ageCalculatorForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const birthDate = new Date(document.getElementById('birthDate').value);
+      let calculationDate = document.getElementById('calculationDate').value;
+      
+      // If no calculation date provided, use today's date
+      if (!calculationDate) {
+        calculationDate = new Date();
+      } else {
+        calculationDate = new Date(calculationDate);
+      }
+      
+      // Validate dates
+      if (isNaN(birthDate.getTime())) {
+        alert('Please enter a valid birth date');
+        return;
+      }
+      
+      if (birthDate > calculationDate) {
+        alert('Birth date cannot be in the future');
+        return;
+      }
+      
+      // Calculate age
+      const age = calculateAge(birthDate, calculationDate);
+      
+      // Display results
+      document.getElementById('years').textContent = age.years;
+      document.getElementById('months').textContent = age.months;
+      document.getElementById('weeks').textContent = age.weeks;
+      document.getElementById('days').textContent = age.days;
+      
+      // Display detailed information
+      document.getElementById('ageDetail').textContent = 
+        `You are ${age.years} years, ${age.months} months, and ${age.days} days old.`;
+      
+      // Calculate next birthday
+      const nextBirthday = getNextBirthday(birthDate, calculationDate);
+      const daysUntilBirthday = Math.ceil((nextBirthday - calculationDate) / (1000 * 60 * 60 * 24));
+      
+      document.getElementById('nextBirthday').textContent = 
+        `Your next birthday is in ${daysUntilBirthday} days (${nextBirthday.toDateString()}).`;
+      
+      // Get zodiac sign
+      const zodiac = getZodiacSign(birthDate);
+      document.getElementById('zodiacSign').textContent = 
+        `Your zodiac sign is ${zodiac}.`;
+      
+      // Show results
+      resultContainer.classList.add('show');
+    });
+  }
+  
+  // Function to calculate age
+  function calculateAge(birthDate, calculationDate) {
+    let years = calculationDate.getFullYear() - birthDate.getFullYear();
+    let months = calculationDate.getMonth() - birthDate.getMonth();
+    let days = calculationDate.getDate() - birthDate.getDate();
+    
+    // Adjust if calculation date month/day is before birth month/day
+    if (months < 0 || (months === 0 && days < 0)) {
+      years--;
+      months += 12;
+    }
+    
+    if (days < 0) {
+      const lastMonth = new Date(calculationDate.getFullYear(), calculationDate.getMonth(), 0);
+      days += lastMonth.getDate();
+      months--;
+    }
+    
+    // Calculate total days
+    const timeDiff = calculationDate.getTime() - birthDate.getTime();
+    const totalDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    const weeks = Math.floor(totalDays / 7);
+    
+    return {
+      years: years,
+      months: months,
+      weeks: weeks,
+      days: days
+    };
+  }
+  
+  // Function to get next birthday
+  function getNextBirthday(birthDate, calculationDate) {
+    const currentYear = calculationDate.getFullYear();
+    let nextBirthday = new Date(currentYear, birthDate.getMonth(), birthDate.getDate());
+    
+    // If birthday has already passed this year, use next year
+    if (nextBirthday < calculationDate) {
+      nextBirthday.setFullYear(currentYear + 1);
+    }
+    
+    return nextBirthday;
+  }
+  
+  // Function to get zodiac sign
+  function getZodiacSign(birthDate) {
+    const day = birthDate.getDate();
+    const month = birthDate.getMonth() + 1; // Months are 0-indexed
+    
+    if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius";
+    if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return "Pisces";
+    if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries";
+    if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus";
+    if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini";
+    if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer";
+    if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo";
+    if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo";
+    if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra";
+    if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio";
+    if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius";
+    if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricorn";
+    
+    return "Unknown";
+  }
+
+  /* ------------------------------
+     🔹 Animations on Page Load
+  ------------------------------ */
+  document.querySelectorAll(".calc-box").forEach((box, index) => {
+    box.style.opacity = "0";
+    box.style.transform = "translateY(20px)";
+
+    setTimeout(() => {
+      box.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+      box.style.opacity = "1";
+      box.style.transform = "translateY(0)";
+    }, index * 100);
+  });
+
+  /* ------------------------------
+     🔹 Footer Links (Filter Calculators)
+  ------------------------------ */
+  const footerLinks = document.querySelectorAll(".footer-links-column a[data-category]");
+  const calcItems = document.querySelectorAll(".calc-list li");
+
+  if (footerLinks.length > 0 && calcItems.length > 0) {
+    footerLinks.forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const category = this.getAttribute("data-category");
+
+        calcItems.forEach(item => {
+          if (category === "all") {
+            item.style.display = "block";
+          } else if (item.getAttribute("data-category") === category) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+  }
+});
+
+
+// ✅ YEH NAYA CODE ADD KARNA HAI - Footer Category Links
+const footerCategoryLinks = document.querySelectorAll('.footer-links-column a[data-category]');
+
+footerCategoryLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const category = this.getAttribute('data-category');
+        
+        // Store the category in sessionStorage
+        sessionStorage.setItem('selectedCategory', category);
+        
+        // Redirect to calculators page
+        window.location.href = 'calculators.html';
+    });
+});
+
+// ✅ YEH BHI NAYA CODE ADD KARNA HAI - Auto Filter on Page Load
+const storedCategory = sessionStorage.getItem('selectedCategory');
+if (storedCategory && window.location.pathname.includes('calculators.html')) {
+    // Find and click the corresponding filter button
+    const correspondingFilter = document.querySelector(`.category-filter[data-category="${storedCategory}"]`);
+    if (correspondingFilter) {
+        // Remove active class from all filters
+        document.querySelectorAll('.category-filter').forEach(filter => {
+            filter.classList.remove('active');
+        });
+        
+        // Add active class to target filter
+        correspondingFilter.classList.add('active');
+        
+        // Show/hide sections based on category
+        const categorySections = document.querySelectorAll('.category-section');
+        categorySections.forEach(section => {
+            if (storedCategory === 'all' || section.getAttribute('data-category') === storedCategory) {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        });
+        
+        // Scroll to the category section
+        if (storedCategory !== 'all') {
+            const targetSection = document.querySelector(`.category-section[data-category="${storedCategory}"]`);
+            if (targetSection) {
+                setTimeout(() => {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+        
+        // Clear the stored category
+        sessionStorage.removeItem('selectedCategory');
+    }
+}
+</script>
+</body>
+</html>
