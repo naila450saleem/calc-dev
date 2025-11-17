@@ -346,62 +346,89 @@
 
 
     <script>
-    // ✅ YEH NAYA CODE ADD KARNA HAI - Footer Category Links
-const footerCategoryLinks = document.querySelectorAll('.footer-links-column a[data-category]');
+        // ✅ Mobile Menu Toggle Code - YEH ADD KARNA HAI
+        document.addEventListener("DOMContentLoaded", function () {
+            // Mobile Menu Toggle
+            const toggleBtn = document.querySelector(".menu-toggle i");
+            const navMenu = document.querySelector("nav ul");
 
-footerCategoryLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const category = this.getAttribute('data-category');
-        
-        // Store the category in sessionStorage
-        sessionStorage.setItem('selectedCategory', category);
-        
-        // Redirect to calculators page
-        window.location.href = 'calculators.html';
-    });
-});
-
-// ✅ YEH BHI NAYA CODE ADD KARNA HAI - Auto Filter on Page Load
-const storedCategory = sessionStorage.getItem('selectedCategory');
-if (storedCategory && window.location.pathname.includes('calculators.html')) {
-    // Find and click the corresponding filter button
-    const correspondingFilter = document.querySelector(`.category-filter[data-category="${storedCategory}"]`);
-    if (correspondingFilter) {
-        // Remove active class from all filters
-        document.querySelectorAll('.category-filter').forEach(filter => {
-            filter.classList.remove('active');
-        });
-        
-        // Add active class to target filter
-        correspondingFilter.classList.add('active');
-        
-        // Show/hide sections based on category
-        const categorySections = document.querySelectorAll('.category-section');
-        categorySections.forEach(section => {
-            if (storedCategory === 'all' || section.getAttribute('data-category') === storedCategory) {
-                section.style.display = 'block';
-            } else {
-                section.style.display = 'none';
+            if (toggleBtn && navMenu) {
+                toggleBtn.parentElement.addEventListener("click", () => {
+                    navMenu.classList.toggle("show");
+                    if (navMenu.classList.contains("show")) {
+                        toggleBtn.classList.remove("fa-bars");
+                        toggleBtn.classList.add("fa-times");
+                    } else {
+                        toggleBtn.classList.remove("fa-times");
+                        toggleBtn.classList.add("fa-bars");
+                    }
+                });
             }
+
+            // Active Link Highlight
+            const links = document.querySelectorAll("nav a");
+            links.forEach(link => {
+                if (link.href === window.location.href) {
+                    link.classList.add("active");
+                }
+            });
         });
-        
-        // Scroll to the category section
-        if (storedCategory !== 'all') {
-            const targetSection = document.querySelector(`.category-section[data-category="${storedCategory}"]`);
-            if (targetSection) {
-                setTimeout(() => {
-                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
+
+        // ✅ Footer Category Links - YEH PEHLE SE HAI
+        const footerCategoryLinks = document.querySelectorAll('.footer-links-column a[data-category]');
+
+        footerCategoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const category = this.getAttribute('data-category');
+                
+                // Store the category in sessionStorage
+                sessionStorage.setItem('selectedCategory', category);
+                
+                // Redirect to calculators page
+                window.location.href = 'calculators.html';
+            });
+        });
+
+        // ✅ Auto Filter on Page Load - YEH PEHLE SE HAI
+        const storedCategory = sessionStorage.getItem('selectedCategory');
+        if (storedCategory && window.location.pathname.includes('calculators.html')) {
+            // Find and click the corresponding filter button
+            const correspondingFilter = document.querySelector(`.category-filter[data-category="${storedCategory}"]`);
+            if (correspondingFilter) {
+                // Remove active class from all filters
+                document.querySelectorAll('.category-filter').forEach(filter => {
+                    filter.classList.remove('active');
+                });
+                
+                // Add active class to target filter
+                correspondingFilter.classList.add('active');
+                
+                // Show/hide sections based on category
+                const categorySections = document.querySelectorAll('.category-section');
+                categorySections.forEach(section => {
+                    if (storedCategory === 'all' || section.getAttribute('data-category') === storedCategory) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+                
+                // Scroll to the category section
+                if (storedCategory !== 'all') {
+                    const targetSection = document.querySelector(`.category-section[data-category="${storedCategory}"]`);
+                    if (targetSection) {
+                        setTimeout(() => {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    }
+                }
+                
+                // Clear the stored category
+                sessionStorage.removeItem('selectedCategory');
             }
         }
-        
-        // Clear the stored category
-        sessionStorage.removeItem('selectedCategory');
-    }
-}
-
-</script>
+    </script>
 </body>
 </html>
